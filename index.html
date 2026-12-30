@@ -911,8 +911,8 @@
       // Leave blank to preview in local browser demo mode.
       // ============================================================
       const SUPABASE_CONFIG = {
-        url: 'https://dmwzuezkjhbyfmtmtnzd.supabase.co',
-        anonKey: '',
+        url: 'https://hlgsguvtalftsxhwmfdl.supabase.co',
+        anonKey: 'sb_publishable_r0_8mW3PvvopHaSWLh5clw_uAjcLv6z',
         adminEmail: 'razz818178@gmail.com'
       };
       const isLiveSupabase = Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && window.supabase);
@@ -1432,14 +1432,16 @@
 
         if (sb && selectedFileObj) {
           try {
-            const safeName = selectedFilename.replace(/[^a-zA-Z0-9._-]/g, '_');
-            const storagePath = `${currentUser.id}/${Date.now()}_${safeName}`;
-            const { error: upErr } = await sb.storage.from('contest-photos').upload(storagePath, selectedFileObj, { upsert: false });
-            if (upErr) throw upErr;
-            const { error: dbErr } = await sb.from('submissions').insert({
-              participant_id: currentUser.id, title, category, location, camera, storage_path: storagePath, review_status: 'Pending Review'
+            const ext = selectedFileObj.name.split('.').pop().toLowerCase();
+            const { data: storagePath, error: dbErr } = await sb.rpc('create_submission', {
+              p_participant_id: currentUser.id, p_password: currentUser.password,
+              p_title: title, p_category: category, p_location: location,
+              p_camera: camera, p_ext: ext
             });
             if (dbErr) throw dbErr;
+            const { error: upErr } = await sb.storage.from('contest-photos')
+              .upload(storagePath, selectedFileObj, { upsert: false });
+            if (upErr) throw upErr;
           } catch (err) {
             showToast(err.message || 'Upload failed. Please try again.', 'error');
             return;
