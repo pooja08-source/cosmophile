@@ -171,6 +171,13 @@
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
+<style>
+  body.guest #themes, body.guest #timeline, body.guest #gallery,
+  body.guest a[href="#themes"], body.guest a[href="#timeline"], body.guest a[href="#gallery"] { display: none; }
+  #rules { display: none; }
+  #rules.open { display: block; position: fixed; inset: 0; z-index: 60; overflow-y: auto; max-width: none; background: #07090f; }
+  #rules-close { position: fixed; top: 16px; right: 16px; z-index: 61; }
+</style>
 </head>
 <body class="antialiased selection:bg-gold/30 selection:text-bone overflow-x-hidden">
 
@@ -207,6 +214,8 @@
           Register
         </button>
       </div>
+
+      <button id="top-admin-btn" type="button" aria-label="Organizer Admin" title="Organizer Admin" class="ml-auto md:ml-3 mr-2 md:mr-0 p-2 text-mist hover:text-gold rounded-lg border border-white/10"><i data-lucide="shield" class="w-5 h-5"></i></button>
 
       <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 text-bone hover:text-gold rounded-lg border border-white/10">
         <i data-lucide="menu" class="w-5 h-5"></i>
@@ -250,7 +259,7 @@
         Captured the Unseen
       </p>
       <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-mist leading-relaxed mb-9">
-        A pure, unedited photography contest celebrating raw moments across scenery, night skies, streets, mountains, and nature. Every submission is verified by professional photographers and AI-assisted authenticity analysis.
+        A pure, unedited photography contest celebrating raw moments across scenery, night skies, streets, mountains, and nature. Every submission is reviewed by professional photographers.
       </p>
 
       <!-- Countdown Clock -->
@@ -437,6 +446,7 @@
 
   <!-- Rules & Verification Section -->
   <section id="rules" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <button id="rules-close" type="button" class="px-4 py-2 rounded-full bg-gold text-obsidian text-sm font-semibold">Close</button>
     <div class="text-center max-w-2xl mx-auto mb-12">
       <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium mb-2">Integrity Standards</p>
       <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-bone mb-3">Strict Authenticity Rules</h2>
@@ -456,7 +466,7 @@
           <i data-lucide="sparkles" class="w-5 h-5"></i>
         </div>
         <h3 class="font-semibold text-lg text-bone mb-2">No AI-Generated Images</h3>
-        <p class="text-sm text-mist leading-relaxed">Images created or enhanced with generative AI tools are strictly banned and flagged by our automated authenticity check.</p>
+        <p class="text-sm text-mist leading-relaxed">Images created or enhanced with generative AI tools are strictly banned. The jury rejects such entries.</p>
       </div>
       <div class="glass-card rounded-2xl p-6 border-red-400/20">
         <div class="w-10 h-10 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center mb-4">
@@ -487,8 +497,8 @@
         </div>
         <div class="bg-obsidian/60 border border-white/10 rounded-xl p-4">
           <span class="font-mono text-xs text-gold">02</span>
-          <h4 class="font-medium text-bone mt-1 mb-1">AI-Assisted Analysis</h4>
-          <p class="text-xs text-mist leading-relaxed">Automated screening checks metadata, AI-generation artifacts, editing traces, and duplicates.</p>
+          <h4 class="font-medium text-bone mt-1 mb-1">Authenticity Check</h4>
+          <p class="text-xs text-mist leading-relaxed">The jury checks for AI generation, editing and copied photos.</p>
         </div>
         <div class="bg-obsidian/60 border border-white/10 rounded-xl p-4">
           <span class="font-mono text-xs text-gold">03</span>
@@ -533,7 +543,7 @@
           <span class="w-4 h-4 rounded-full bg-bone/80 ring-4 ring-white/10 absolute -top-2 left-6"></span>
           <p class="font-mono text-xs text-gold font-semibold">JAN 26 – 29</p>
           <h3 class="font-semibold text-bone mt-1 mb-1">Judging &amp; AI Scan</h3>
-          <p class="text-xs text-mist leading-relaxed">Every submitted photo goes through AI-assisted analysis and pro jury review.</p>
+          <p class="text-xs text-mist leading-relaxed">Every submitted photo is reviewed by a professional jury.</p>
         </div>
 
         <div class="relative glass-card rounded-2xl p-5 pt-7 border-gold/40">
@@ -600,43 +610,21 @@
           <div class="flex items-start gap-2.5 pt-1">
             <input id="reg-agree" type="checkbox" required class="mt-1 accent-amber-400" />
             <label for="reg-agree" class="text-xs text-mist leading-relaxed">
-              I agree to the Cosmophile rules: no editing, no AI-generated images, and no downloaded photos. I understand there are 1,000 total spots.
+              I agree to the <a href="#rules" class="text-gold underline">Cosmophile rules</a>: no editing, no AI-generated images, and no downloaded photos. I understand there are 1,000 total spots.
             </label>
           </div>
 
-          <div class="rounded-xl bg-obsidian/75 border border-gold/30 p-4 sm:p-5 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <p class="text-xs uppercase tracking-wider text-gold font-semibold">Step 2 · Pay Entry Fee via UPI</p>
-                <p class="text-xs text-mist mt-0.5">Send ₹18 to the official Cosmophile UPI ID, then enter your Transaction ID / UTR below.</p>
-              </div>
-              <div class="font-mono text-2xl font-bold text-bone shrink-0">₹18 <span class="text-xs font-sans font-normal text-mist">/ person</span></div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              <div class="flex-1 bg-surface border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-[10px] uppercase tracking-wider text-mist">UPI ID</div>
-                  <div id="upi-id-text" class="font-mono text-sm font-semibold text-gold truncate">cosmo0000@ptyes</div>
-                </div>
-                <button type="button" data-copy-target="upi-id-text" class="copy-btn px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-bone transition flex items-center gap-1.5 shrink-0">
-                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
-                </button>
-              </div>
-              <a href="upi://pay?pa=cosmo0000@ptyes&pn=Cosmophile&am=18&cu=INR&tn=Cosmophile%20Entry%20Fee" class="px-4 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition flex items-center justify-center gap-1.5 shrink-0">
-                <i data-lucide="smartphone" class="w-4 h-4"></i> Pay ₹18 in UPI App
-              </a>
-            </div>
-
+          <div class="rounded-xl bg-obsidian/75 border border-gold/30 p-4 sm:p-5 flex items-center justify-between gap-3">
             <div>
-              <label for="reg-utr" class="block text-xs font-medium text-mist mb-1.5">UPI Transaction ID / 12-Digit UTR *</label>
-              <input id="reg-utr" type="text" required minlength="6" maxlength="32" placeholder="e.g. 612345678901" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/15 text-bone font-mono text-sm focus:outline-none focus:border-gold transition" />
-              <p class="text-[11px] text-mist mt-1">After paying in Google Pay, PhonePe, or Paytm, paste the UTR / reference number here.</p>
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Step 2 · Entry Fee</p>
+              <p class="text-sm text-bone mt-1">Payment link coming soon</p>
+              <p class="text-xs text-mist mt-0.5">Register now to get your ID. Please do not pay yet.</p>
             </div>
+            <div class="font-mono text-2xl font-bold text-bone shrink-0">₹18 <span class="text-xs font-sans font-normal text-mist">/ person</span></div>
           </div>
 
           <button type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-[#f0c780] transition flex items-center justify-center gap-2">
-            <i data-lucide="sparkles" class="w-4 h-4"></i> Confirm Payment &amp; Generate Participant ID
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Generate My Participant ID
           </button>
         </form>
 
@@ -644,9 +632,9 @@
         <div id="issued-pass" class="hidden mt-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-surfaceLight to-obsidian border border-gold/50 gold-glow">
           <div class="flex items-center justify-between gap-2 mb-4">
             <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Official Participant Pass</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-gold text-[11px] font-medium border border-gold/30">₹18 · Pending UPI Verify</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-gold text-[11px] font-medium border border-gold/30">₹18 · Payment link coming soon</span>
           </div>
-          <p class="text-sm text-mist mb-4">Welcome, <strong id="pass-name" class="text-bone"></strong>. Payment Ref: <span id="pass-utr" class="font-mono text-gold"></span>. Save your credentials below—you'll need them to upload your photograph.</p>
+          <p class="text-sm text-mist mb-4">Welcome, <strong id="pass-name" class="text-bone"></strong>. Save your credentials below—you'll need them to upload your photograph.</p>
           <div class="grid sm:grid-cols-2 gap-3 mb-5">
             <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2">
               <div>
@@ -708,7 +696,7 @@
               <div>
                 <div class="flex items-center gap-2">
                   <span id="dash-id" class="font-mono text-sm font-bold text-gold">COS0001</span>
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-medium">Verified Session</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-medium" id="dash-pay">Payment: Pending</span>
                 </div>
                 <div id="dash-name" class="text-xs text-mist">Participant</div>
               </div>
@@ -788,7 +776,7 @@
             </div>
 
             <button type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-[#f0c780] transition flex items-center justify-center gap-2">
-              <i data-lucide="send" class="w-4 h-4"></i> Submit Entry for AI + Jury Review
+              <i data-lucide="send" class="w-4 h-4"></i> Submit Entry for Jury Review
             </button>
           </form>
 
@@ -1117,7 +1105,9 @@
       function renderSessionState() {
         const loginForm = document.getElementById('login-form');
         const dash = document.getElementById('upload-dashboard');
+        document.body.classList.toggle('guest', !currentUser);
         if (currentUser) {
+          document.getElementById('dash-pay').textContent = 'Payment: ' + (currentUser.paymentStatus || 'Pending');
           loginForm.classList.add('hidden');
           dash.classList.remove('hidden');
           document.getElementById('dash-id').textContent = currentUser.id;
@@ -1147,7 +1137,7 @@
                 <p class="text-sm font-medium text-bone truncate">${escapeHtml(s.title)}</p>
                 <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-gold text-[10px] font-medium shrink-0">${escapeHtml(s.category)}</span>
               </div>
-              <p class="text-[11px] text-mist mt-0.5">AI Scan: <span class="text-emerald-400">Queued</span> · Pro Jury: <span class="text-amber-300">Pending</span></p>
+              <p class="text-[11px] text-mist mt-0.5">Pro Jury: <span class="text-amber-300">Pending</span></p>
             </div>
             <button type="button" data-del-id="${escapeHtml(s.id)}" class="del-sub-btn p-2 rounded-lg text-mist hover:text-red-400 hover:bg-red-500/10 transition" title="Delete entry">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -1264,7 +1254,7 @@
         const email = document.getElementById('reg-email').value.trim().toLowerCase();
         const city = document.getElementById('reg-city').value.trim();
         const cat = document.getElementById('reg-cat').value;
-        const utr = document.getElementById('reg-utr').value.trim();
+        const utr = 'Not paid yet';
         let password = generatePassword();
         let id = '';
 
@@ -1294,8 +1284,10 @@
 
         updateSlotCount();
         lastIssued = { id, password, name, utr };
+        currentUser = { id, name, city, password, paymentStatus: 'Pending' };
+        safeWrite(STORAGE_KEY_SESSION, currentUser);
+        renderSessionState();
         document.getElementById('pass-name').textContent = name;
-        document.getElementById('pass-utr').textContent = utr;
         document.getElementById('pass-id').textContent = id;
         document.getElementById('pass-pwd').textContent = password;
         document.getElementById('issued-pass').classList.remove('hidden');
@@ -1333,7 +1325,7 @@
             });
             if (error) throw error;
             const row = Array.isArray(data) ? data[0] : data;
-            if (row) found = { id: row.participant_id, name: row.full_name, city: row.city, password: pwd };
+            if (row) found = { id: row.participant_id, name: row.full_name, city: row.city, password: pwd, paymentStatus: row.payment_status };
           } catch (err) {
             errEl.textContent = err.message || 'Login error. Please try again.';
             errEl.classList.remove('hidden');
@@ -1349,7 +1341,7 @@
           return;
         }
         errEl.classList.add('hidden');
-        currentUser = { id: found.id, name: found.name, city: found.city, password: pwd };
+        currentUser = { id: found.id, name: found.name, city: found.city, password: pwd, paymentStatus: found.paymentStatus || 'Pending' };
         safeWrite(STORAGE_KEY_SESSION, currentUser);
         renderSessionState();
         showToast(`Signed in as ${found.id}`);
@@ -1453,7 +1445,7 @@
           participantId: currentUser.id,
           title, category, location, camera,
           filename: selectedFilename,
-          status: 'Pending AI + Jury Review',
+          status: 'Pending Jury Review',
           imageUrl: selectedDataUrl,
           isSample: false,
           submittedAt: new Date().toISOString()
@@ -1471,7 +1463,7 @@
 
         renderMySubmissions();
         renderGallery();
-        showToast(`"${entry.title}" uploaded privately for AI & pro photographer review!`);
+        showToast(`"${entry.title}" uploaded privately for jury review!`);
       });
 
       // Delete own submission
@@ -1765,5 +1757,17 @@
       if (window.lucide) lucide.createIcons();
     })();
   </script>
+<script>
+  (function () {
+    var rules = document.getElementById('rules');
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('a[href="#rules"]')) { e.preventDefault(); rules.classList.add('open'); }
+      if (e.target.closest('#rules-close')) rules.classList.remove('open');
+    });
+    document.getElementById('top-admin-btn').addEventListener('click', function () {
+      document.getElementById('open-admin-btn').click();
+    });
+  })();
+</script>
 </body>
 </html>
