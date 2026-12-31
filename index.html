@@ -177,6 +177,8 @@
   #rules { display: none; }
   #rules.open { display: block; position: fixed; inset: 0; z-index: 60; overflow-y: auto; max-width: none; background: #07090f; }
   #rules-close { position: fixed; top: 16px; right: 16px; z-index: 61; }
+  #mobile-menu { position: fixed; top: 0; left: 0; bottom: 0; width: min(18rem, 80vw); height: 100vh; overflow-y: auto; z-index: 55; background: #0d1220; border-right: 1px solid rgba(255,255,255,.1); padding: 4.5rem 1.25rem 1.5rem; }
+  #menu-close { position: absolute; top: 1rem; right: 1rem; }
 </style>
 </head>
 <body class="antialiased selection:bg-gold/30 selection:text-bone overflow-x-hidden">
@@ -197,7 +199,7 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm text-mist">
+      <nav class="hidden">
         <a href="#themes" class="hover:text-bone transition">Themes</a>
         <a href="#prizes" class="hover:text-bone transition">Prizes</a>
         <a href="#rules" class="hover:text-bone transition">Rules</a>
@@ -217,13 +219,14 @@
 
       <button id="top-admin-btn" type="button" aria-label="Organizer Admin" title="Organizer Admin" class="ml-auto md:ml-3 mr-2 md:mr-0 p-2 text-mist hover:text-gold rounded-lg border border-white/10"><i data-lucide="shield" class="w-5 h-5"></i></button>
 
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 text-bone hover:text-gold rounded-lg border border-white/10">
+      <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="order-first mr-3 p-2 text-bone hover:text-gold rounded-lg border border-white/10">
         <i data-lucide="menu" class="w-5 h-5"></i>
       </button>
     </div>
 
     <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden bg-midnight/95 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-5 space-y-3">
+    <div id="mobile-menu" class="hidden bg-midnight/95 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-5 space-y-3">
+      <button id="menu-close" type="button" aria-label="Close menu" class="px-3 py-1.5 rounded-lg border border-white/15 text-bone text-sm">✕</button>
       <a href="#themes" class="mobile-nav-link block py-1.5 text-sm text-mist hover:text-bone">Themes</a>
       <a href="#prizes" class="mobile-nav-link block py-1.5 text-sm text-mist hover:text-bone">Prizes</a>
       <a href="#rules" class="mobile-nav-link block py-1.5 text-sm text-mist hover:text-bone">Rules</a>
@@ -978,7 +981,10 @@
 
       let users = safeRead(STORAGE_KEY_USERS, []);
       let submissions = safeRead(STORAGE_KEY_SUBS, []);
-      let currentUser = safeRead(STORAGE_KEY_SESSION, null);
+      // Login lasts only until this tab is closed
+      try { localStorage.removeItem(STORAGE_KEY_SESSION); } catch (e) {}
+      let currentUser = null;
+      try { currentUser = JSON.parse(sessionStorage.getItem(STORAGE_KEY_SESSION)); } catch (e) {}
       let activeFilter = 'All';
       let selectedDataUrl = null;
       let selectedFileObj = null;
@@ -1106,6 +1112,9 @@
         const loginForm = document.getElementById('login-form');
         const dash = document.getElementById('upload-dashboard');
         document.body.classList.toggle('guest', !currentUser);
+        ['nav-login-btn', 'mobile-login-btn'].forEach((btnId) => {
+          document.getElementById(btnId).textContent = currentUser ? '✓ Logged in: ' + currentUser.id : 'Login';
+        });
         if (currentUser) {
           document.getElementById('dash-pay').textContent = 'Payment: ' + (currentUser.paymentStatus || 'Pending');
           loginForm.classList.add('hidden');
@@ -1285,7 +1294,7 @@
         updateSlotCount();
         lastIssued = { id, password, name, utr };
         currentUser = { id, name, city, password, paymentStatus: 'Pending' };
-        safeWrite(STORAGE_KEY_SESSION, currentUser);
+        try { sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentUser)); } catch (e) {}
         renderSessionState();
         document.getElementById('pass-name').textContent = name;
         document.getElementById('pass-id').textContent = id;
@@ -1342,14 +1351,14 @@
         }
         errEl.classList.add('hidden');
         currentUser = { id: found.id, name: found.name, city: found.city, password: pwd, paymentStatus: found.paymentStatus || 'Pending' };
-        safeWrite(STORAGE_KEY_SESSION, currentUser);
+        try { sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentUser)); } catch (e) {}
         renderSessionState();
         showToast(`Signed in as ${found.id}`);
       });
 
       document.getElementById('logout-btn').addEventListener('click', () => {
         currentUser = null;
-        safeWrite(STORAGE_KEY_SESSION, null);
+        try { sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(null)); } catch (e) {}
         renderSessionState();
         showToast('Signed out of Upload Portal');
       });
@@ -1760,6 +1769,12 @@
 <script>
   (function () {
     var rules = document.getElementById('rules');
+    var menu = document.getElementById('mobile-menu');
+    document.body.appendChild(menu);
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('#mobile-menu-btn')) return;
+      if (e.target.closest('#menu-close') || e.target.closest('#mobile-menu a') || !e.target.closest('#mobile-menu')) menu.classList.add('hidden');
+    });
     document.addEventListener('click', function (e) {
       if (e.target.closest('a[href="#rules"]')) { e.preventDefault(); rules.classList.add('open'); }
       if (e.target.closest('#rules-close')) rules.classList.remove('open');
