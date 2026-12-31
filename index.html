@@ -189,6 +189,17 @@
   #rules-close { position: fixed; top: 16px; right: 16px; z-index: 61; }
   #mobile-menu { position: fixed; top: 0; left: 0; bottom: 0; width: min(18rem, 80vw); height: 100vh; overflow-y: auto; z-index: 55; background: rgb(var(--c-midnight)); border-right: 1px solid rgb(var(--c-white) / .1); padding: 4.5rem 1.25rem 1.5rem; }
   #menu-close { position: absolute; top: 1rem; right: 1rem; }
+  .prize-2 { border-color: rgba(148,163,184,.55) !important; }
+  .prize-3 { border-color: rgba(180,110,50,.55) !important; }
+  html.light [class*="text-slate-"] { color: #475569; }
+  .prize-2 > div:first-child { background: linear-gradient(135deg, #e2e8f0, #94a3b8) !important; border-color: #64748b !important; color: #1e293b !important; }
+  @media (min-width: 768px) {
+    .prize-1, .prize-2, .prize-3 { display: flex; flex-direction: column; justify-content: center; }
+    .prize-1 { min-height: 21rem; }
+    .prize-2 { min-height: 17rem; }
+    .prize-3 { min-height: 13.5rem; }
+  }
+  @media (max-width: 767px) { .prize-3 { margin: 0 1.25rem; } }
 </style>
 <script>
   try { if (localStorage.getItem('cosmophile_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
@@ -421,7 +432,7 @@
 
       <div class="grid md:grid-cols-3 gap-6 items-end">
         <!-- 2nd Prize -->
-        <div class="glass-card rounded-2xl p-6 text-center order-2 md:order-1 border-white/10">
+        <div class="glass-card rounded-2xl p-6 text-center order-2 md:order-1 prize-2">
           <div class="w-12 h-12 mx-auto rounded-full bg-slate-300/15 border border-slate-300/30 flex items-center justify-center text-slate-200 mb-4">
             <i data-lucide="award" class="w-6 h-6"></i>
           </div>
@@ -431,7 +442,7 @@
         </div>
 
         <!-- 1st Prize -->
-        <div class="glass-card rounded-2xl p-8 text-center order-1 md:order-2 border-gold/60 gold-glow relative md:-translate-y-3 bg-gradient-to-b from-gold/10 to-surface">
+        <div class="glass-card rounded-2xl p-8 text-center order-1 md:order-2 prize-1 border-gold/60 gold-glow relative bg-gradient-to-b from-gold/10 to-surface">
           <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-gold text-obsidian text-[10px] font-bold uppercase tracking-widest">Grand Winner</span>
           <div class="w-16 h-16 mx-auto rounded-full bg-gold/20 border border-gold/50 flex items-center justify-center text-gold mb-4 mt-1">
             <i data-lucide="trophy" class="w-8 h-8"></i>
@@ -442,7 +453,7 @@
         </div>
 
         <!-- 3rd Prize -->
-        <div class="glass-card rounded-2xl p-6 text-center order-3 border-amber-700/30">
+        <div class="glass-card rounded-2xl p-6 text-center order-3 prize-3">
           <div class="w-12 h-12 mx-auto rounded-full bg-amber-600/15 border border-amber-600/30 flex items-center justify-center text-amber-400 mb-4">
             <i data-lucide="medal" class="w-6 h-6"></i>
           </div>
