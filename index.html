@@ -118,14 +118,15 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#07090F',
-            midnight: '#0E1320',
-            surface: '#141B2D',
-            surfaceLight: '#1B243A',
-            gold: '#E5B96F',
-            goldDim: '#B9924F',
-            mist: '#A1ACC2',
-            bone: '#F4F6FA'
+            obsidian: 'rgb(var(--c-obsidian) / <alpha-value>)',
+            midnight: 'rgb(var(--c-midnight) / <alpha-value>)',
+            surface: 'rgb(var(--c-surface) / <alpha-value>)',
+            surfaceLight: 'rgb(var(--c-surfaceLight) / <alpha-value>)',
+            gold: 'rgb(var(--c-gold) / <alpha-value>)',
+            goldDim: 'rgb(var(--c-goldDim) / <alpha-value>)',
+            mist: 'rgb(var(--c-mist) / <alpha-value>)',
+            bone: 'rgb(var(--c-bone) / <alpha-value>)',
+            white: 'rgb(var(--c-white) / <alpha-value>)'
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -137,9 +138,18 @@
     };
   </script>
   <style>
+    :root, html.light #top { --c-obsidian: 7 9 15; --c-midnight: 14 19 32; --c-surface: 20 27 45; --c-surfaceLight: 27 36 58; --c-gold: 229 185 111; --c-goldDim: 185 146 79; --c-mist: 161 172 194; --c-bone: 244 246 250; --c-white: 255 255 255; color-scheme: dark; }
+    html.light { --c-obsidian: 250 248 244; --c-midnight: 242 238 230; --c-surface: 255 255 255; --c-surfaceLight: 246 242 234; --c-gold: 134 94 24; --c-goldDim: 110 78 22; --c-mist: 76 85 104; --c-bone: 20 25 38; --c-white: 20 25 38; color-scheme: light; }
+    html.light #top { color: #F4F6FA; }
+    html.light #navbar { background: rgb(250 248 244 / .97); }
+    html.light .glass-card { background: rgba(255,255,255,.85); border-color: rgba(20,25,38,.12); }
+    html.light #top .glass-card { background: rgba(20,27,45,.72); border-color: rgba(255,255,255,.08); }
+    html.light [class*="text-emerald-"] { color: #046c4e; }
+    html.light [class*="text-red-"] { color: #b42318; }
+    html.light [class*="text-amber-"] { color: #8a5300; }
     body {
-      background-color: #07090F;
-      color: #F4F6FA;
+      background-color: rgb(var(--c-obsidian));
+      color: rgb(var(--c-bone));
       font-family: 'Inter', system-ui, sans-serif;
     }
     .glass-card {
@@ -175,11 +185,14 @@
   body.guest #themes, body.guest #timeline, body.guest #gallery,
   body.guest a[href="#themes"], body.guest a[href="#timeline"], body.guest a[href="#gallery"] { display: none; }
   #rules { display: none; }
-  #rules.open { display: block; position: fixed; inset: 0; z-index: 60; overflow-y: auto; max-width: none; background: #07090f; }
+  #rules.open { display: block; position: fixed; inset: 0; z-index: 60; overflow-y: auto; max-width: none; background: rgb(var(--c-obsidian)); }
   #rules-close { position: fixed; top: 16px; right: 16px; z-index: 61; }
-  #mobile-menu { position: fixed; top: 0; left: 0; bottom: 0; width: min(18rem, 80vw); height: 100vh; overflow-y: auto; z-index: 55; background: #0d1220; border-right: 1px solid rgba(255,255,255,.1); padding: 4.5rem 1.25rem 1.5rem; }
+  #mobile-menu { position: fixed; top: 0; left: 0; bottom: 0; width: min(18rem, 80vw); height: 100vh; overflow-y: auto; z-index: 55; background: rgb(var(--c-midnight)); border-right: 1px solid rgb(var(--c-white) / .1); padding: 4.5rem 1.25rem 1.5rem; }
   #menu-close { position: absolute; top: 1rem; right: 1rem; }
 </style>
+<script>
+  try { if (localStorage.getItem('cosmophile_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+</script>
 </head>
 <body class="antialiased selection:bg-gold/30 selection:text-bone overflow-x-hidden">
 
@@ -208,7 +221,7 @@
         <a href="#contact" class="hover:text-bone transition">Contact</a>
       </nav>
 
-      <div class="hidden sm:flex items-center gap-3">
+      <div class="hidden sm:flex items-center gap-3 ml-auto">
         <button id="nav-login-btn" type="button" class="px-4 py-2 text-sm font-medium text-bone hover:text-gold transition rounded-full border border-white/15 hover:border-gold/50">
           Upload Portal
         </button>
@@ -217,7 +230,7 @@
         </button>
       </div>
 
-      <button id="top-admin-btn" type="button" aria-label="Organizer Admin" title="Organizer Admin" class="ml-auto md:ml-3 mr-2 md:mr-0 p-2 text-mist hover:text-gold rounded-lg border border-white/10"><i data-lucide="shield" class="w-5 h-5"></i></button>
+      <button id="theme-btn" type="button" aria-label="Switch light or dark theme" title="Light / dark" class="ml-auto sm:ml-3 mr-2 p-2 w-10 h-10 rounded-lg border border-white/10 text-gold">☀️</button><button id="top-admin-btn" type="button" aria-label="Organizer Admin" title="Organizer Admin" class="mr-0 p-2 text-mist hover:text-gold rounded-lg border border-white/10"><i data-lucide="shield" class="w-5 h-5"></i></button>
 
       <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="order-first mr-3 p-2 text-bone hover:text-gold rounded-lg border border-white/10">
         <i data-lucide="menu" class="w-5 h-5"></i>
@@ -1758,6 +1771,15 @@
 <script>
   (function () {
     var rules = document.getElementById('rules');
+    var themeBtn = document.getElementById('theme-btn');
+    var root = document.documentElement;
+    function themeIcon() { themeBtn.textContent = root.classList.contains('light') ? '🌙' : '☀️'; }
+    themeIcon();
+    themeBtn.addEventListener('click', function () {
+      var on = root.classList.toggle('light');
+      try { localStorage.setItem('cosmophile_theme', on ? 'light' : 'dark'); } catch (e) {}
+      themeIcon();
+    });
     var menu = document.getElementById('mobile-menu');
     document.body.appendChild(menu);
     document.addEventListener('click', function (e) {
