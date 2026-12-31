@@ -250,10 +250,7 @@
     <div class="absolute inset-0 hero-scrim"></div>
 
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-md text-xs sm:text-sm text-gold mb-6">
-        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
-        <span>Jan 1 – Jan 25, 2027 &nbsp;·&nbsp; Entry ₹18 / Person &nbsp;·&nbsp; Max 1,000 Spots</span>
-      </div>
+      
 
       <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-bone mb-3">
         Cosmophile
@@ -293,10 +290,7 @@
           <i data-lucide="badge-check" class="w-4 h-4"></i>
           Get Your Participant ID
         </button>
-        <button id="hero-upload-btn" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-bone font-medium text-sm sm:text-base transition flex items-center justify-center gap-2 backdrop-blur-md">
-          <i data-lucide="upload-cloud" class="w-4 h-4"></i>
-          Upload With ID &amp; Password
-        </button>
+        
       </div>
     </div>
   </section>
@@ -562,7 +556,6 @@
   <!-- Inline Participant Portal Section -->
   <section id="portal" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-xl mx-auto mb-10">
-      <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium mb-2">Participant Access</p>
       <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-bone mb-3">Register &amp; Upload Portal</h2>
       <p class="text-mist text-sm sm:text-base">Register once to receive your unique ID (starting at <span class="font-mono text-gold">COS0001</span>) and password, then log in to submit your entry.</p>
     </div>
@@ -840,9 +833,8 @@
   <section id="contact" class="py-16 bg-obsidian border-t border-white/10">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-xl mx-auto mb-10">
-        <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium mb-2">Need Help?</p>
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-bone mb-2">Contact &amp; Enquiries</h2>
-        <p class="text-mist text-sm">Have questions about registration, ₹18 UPI payment verification, or contest rules? Reach out to our team.</p>
+        <p class="text-mist text-sm">Have questions about registration, or contest rules? Reach out to our team.</p>
       </div>
 
       <div class="grid sm:grid-cols-2 gap-5">
@@ -887,9 +879,7 @@
         <span>·</span>
         <span class="italic text-gold/80">Captured the Unseen</span>
       </div>
-      <p class="text-center sm:text-right">
-        Entry ₹18 / person &nbsp;|&nbsp; Jan 1 – Jan 25, 2027 &nbsp;|&nbsp; <a href="mailto:razz818178@gmail.com" class="hover:text-gold transition">razz818178@gmail.com</a> &nbsp;|&nbsp; IG: <a href="https://instagram.com/cosmo._.0000" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition">cosmo._.0000</a> &nbsp;|&nbsp; <button id="open-admin-btn" type="button" class="text-mist/70 hover:text-gold transition inline-flex items-center gap-1"><i data-lucide="shield" class="w-3 h-3"></i> Organizer Admin</button>
-      </p>
+      <button hidden id="open-admin-btn" type="button" class="text-mist/70 hover:text-gold transition items-center gap-1"><i data-lucide="shield" class="w-3 h-3"></i> Organizer Admin</button>
     </div>
   </footer>
 
@@ -1227,8 +1217,7 @@
       });
 
       document.getElementById('nav-login-btn').addEventListener('click', () => scrollToPortal('login'));
-      document.getElementById('hero-upload-btn').addEventListener('click', () => scrollToPortal('login'));
-      document.getElementById('mobile-login-btn').addEventListener('click', () => {
+            document.getElementById('mobile-login-btn').addEventListener('click', () => {
         document.getElementById('mobile-menu').classList.add('hidden');
         scrollToPortal('login');
       });
