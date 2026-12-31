@@ -1673,6 +1673,7 @@
               <td class="px-4 py-3 font-mono text-bone">${escapeHtml(u.utr)}</td>
               <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full border text-[10px] font-medium ${stCls}">${escapeHtml(u.paymentStatus)}</span></td>
               <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+                <button type="button" data-reset-id="${escapeHtml(u.id)}" class="adm-reset-btn px-2.5 py-1 rounded-lg border border-white/15 text-bone text-[11px]">Reset password</button>
                 <button type="button" data-pay-id="${escapeHtml(u.id)}" data-pay-st="Paid" class="adm-pay-btn px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px]">Mark Paid</button>
                 <button type="button" data-pay-id="${escapeHtml(u.id)}" data-pay-st="Rejected" class="adm-pay-btn px-2.5 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-300 text-[11px]">Reject</button>
               </td>
@@ -1708,6 +1709,19 @@
         }
         if (window.lucide) lucide.createIcons();
       }
+
+      document.getElementById('adm-users-tbody').addEventListener('click', async (e) => {
+        const btn = e.target.closest('.adm-reset-btn');
+        if (!btn) return;
+        if (!sb) { showToast('Password reset needs the live database.', 'error'); return; }
+        const id = btn.dataset.resetId;
+        const user = adminUsers.find((u) => u.id === id);
+        if (!window.confirm('Reset password for ' + id + ' (' + (user ? user.email : '') + ')?')) return;
+        const newPassword = generatePassword();
+        const { error } = await sb.rpc('admin_reset_password', { p_participant_id: id, p_password: newPassword });
+        if (error) { showToast(error.message || 'Reset failed.', 'error'); return; }
+        window.prompt('New password for ' + id + '. Copy it now and send it only to ' + (user ? user.email : 'their email') + ':', newPassword);
+      });
 
       document.getElementById('adm-tab-users').addEventListener('click', () => {
         document.getElementById('adm-users-panel').classList.remove('hidden');
